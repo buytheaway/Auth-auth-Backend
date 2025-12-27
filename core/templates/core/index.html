@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ project_name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-1: #050913;
+        --bg-2: #0b1427;
+        --bg-3: #0f1c36;
+        --panel: rgba(12, 22, 44, 0.8);
+        --panel-strong: rgba(18, 30, 58, 0.95);
+        --border: rgba(70, 130, 255, 0.3);
+        --glow: rgba(72, 196, 255, 0.4);
+        --text: #e4f1ff;
+        --muted: #8aa5c6;
+        --accent: #3df0ff;
+        --accent-2: #7cff6b;
+        --warning: #f8c15c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        background: radial-gradient(circle at top, rgba(59, 140, 255, 0.18), transparent 45%),
+          radial-gradient(circle at 20% 20%, rgba(67, 255, 214, 0.12), transparent 55%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: stretch;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(61, 240, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(61, 240, 255, 0.05) 1px, transparent 1px);
+        background-size: 32px 32px;
+        pointer-events: none;
+        mix-blend-mode: screen;
+      }
+
+      main {
+        width: min(1200px, 100%);
+        margin: 0 auto;
+        padding: 40px clamp(16px, 4vw, 48px) 64px;
+        position: relative;
+      }
+
+      .hero {
+        display: grid;
+        gap: 24px;
+        align-items: center;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        padding: 32px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: 24px;
+        box-shadow: 0 0 40px rgba(61, 240, 255, 0.1);
+        backdrop-filter: blur(12px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: -80px;
+        background: conic-gradient(from 90deg, transparent, rgba(61, 240, 255, 0.2), transparent 40%);
+        animation: spin 14s linear infinite;
+        opacity: 0.5;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        font-family: "Oxanium", sans-serif;
+        font-size: clamp(28px, 4vw, 44px);
+        margin: 0 0 8px;
+        letter-spacing: 0.02em;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(61, 240, 255, 0.45);
+        background: rgba(61, 240, 255, 0.08);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-top: 18px;
+      }
+
+      .pulse {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent-2);
+        box-shadow: 0 0 12px rgba(124, 255, 107, 0.7);
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+        margin-top: 28px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 18px;
+        background: var(--panel-strong);
+        border: 1px solid rgba(61, 240, 255, 0.2);
+        box-shadow: inset 0 0 30px rgba(61, 240, 255, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent, rgba(61, 240, 255, 0.12), transparent 60%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card h2 {
+        font-family: "Oxanium", sans-serif;
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+
+      .list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+
+      .list li {
+        color: var(--muted);
+        font-size: 14px;
+        padding: 6px 10px;
+        border-left: 2px solid rgba(61, 240, 255, 0.3);
+        background: rgba(9, 17, 33, 0.6);
+        border-radius: 8px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(8, 14, 27, 0.75);
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .code-block {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 14px;
+        background: #04070e;
+        border: 1px solid rgba(63, 240, 255, 0.15);
+        font-family: "Oxanium", monospace;
+        font-size: 13px;
+        color: var(--accent);
+        overflow-x: auto;
+      }
+
+      .console {
+        margin-top: 32px;
+      }
+
+      .console-panel {
+        padding: 26px;
+        border-radius: 22px;
+        background: rgba(10, 18, 34, 0.9);
+        border: 1px solid rgba(61, 240, 255, 0.25);
+        box-shadow: 0 20px 60px rgba(5, 12, 24, 0.6);
+      }
+
+      .console-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .console-header h2 {
+        font-family: "Oxanium", sans-serif;
+        margin: 0;
+        font-size: 20px;
+      }
+
+      .console-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .console-card {
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(61, 240, 255, 0.15);
+        background: rgba(12, 20, 38, 0.8);
+        display: grid;
+        gap: 12px;
+      }
+
+      .console-card h3 {
+        margin: 0;
+        font-size: 16px;
+        font-family: "Oxanium", sans-serif;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .input {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(61, 240, 255, 0.2);
+        background: rgba(6, 11, 22, 0.85);
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .input::placeholder {
+        color: rgba(138, 165, 198, 0.7);
+      }
+
+      .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(61, 240, 255, 0.4);
+        background: linear-gradient(120deg, rgba(61, 240, 255, 0.3), rgba(45, 120, 255, 0.3));
+        color: var(--text);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(61, 240, 255, 0.18);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border-color: rgba(138, 165, 198, 0.4);
+        color: var(--muted);
+      }
+
+      .btn-accent {
+        border-color: rgba(124, 255, 107, 0.6);
+        background: linear-gradient(120deg, rgba(124, 255, 107, 0.28), rgba(61, 240, 255, 0.18));
+      }
+
+      .output {
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(4, 7, 14, 0.9);
+        border: 1px solid rgba(61, 240, 255, 0.2);
+        font-size: 13px;
+        color: var(--accent);
+        min-height: 120px;
+        white-space: pre-wrap;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .link-pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(61, 240, 255, 0.3);
+        background: rgba(7, 12, 24, 0.8);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .footer {
+        margin-top: 40px;
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .footer strong {
+        color: var(--accent-2);
+        font-weight: 600;
+      }
+
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.4); opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <h1>{{ project_name }}</h1>
+          <p class="subtitle">
+            A custom authentication and authorization core with JWT sessions,
+            role-based access rules, and mock business resources.
+          </p>
+          <div class="status">
+            <span class="pulse"></span>
+            {{ status }} | {{ environment }}
+          </div>
+        </div>
+        <div class="hero-content">
+          <span class="tag">Quick Start</span>
+          <div class="code-block">
+            POST /api/auth/login
+            Authorization: Bearer &lt;token&gt;
+          </div>
+          <div class="code-block">
+            GET /api/mock/items
+          </div>
+          <div class="links" aria-label="API documentation links">
+            <a class="link-pill" href="/api/docs">Swagger UI</a>
+            <a class="link-pill" href="/api/redoc">Redoc</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Auth & Profile</h2>
+          <ul class="list">
+            <li>/api/auth/register</li>
+            <li>/api/auth/login</li>
+            <li>/api/auth/logout</li>
+            <li>/api/auth/me</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Access Control</h2>
+          <ul class="list">
+            <li>/api/access/roles</li>
+            <li>/api/access/elements</li>
+            <li>/api/access/rules</li>
+            <li>/api/access/rules/{id}</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Mock Objects</h2>
+          <ul class="list">
+            <li>/api/mock/items</li>
+            <li>/api/mock/items/{id}</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="console">
+        <div class="console-panel">
+          <div class="console-header">
+            <h2>Interactive Console</h2>
+            <span class="tag">Local API</span>
+          </div>
+          <div class="console-grid">
+            <div class="console-card">
+              <h3>Login</h3>
+              <label class="field">
+                Email
+                <input class="input" id="login-email" type="email" placeholder="user@example.com">
+              </label>
+              <label class="field">
+                Password
+                <input class="input" id="login-password" type="password" placeholder="User123!">
+              </label>
+              <button class="btn btn-accent" id="login-btn">Login</button>
+              <button class="btn btn-ghost" id="logout-btn">Logout</button>
+            </div>
+            <div class="console-card">
+              <h3>Session</h3>
+              <label class="field">
+                Access Token
+                <input class="input" id="token-field" type="text" placeholder="Bearer token" readonly>
+              </label>
+              <button class="btn" id="me-btn">GET /api/auth/me</button>
+            </div>
+            <div class="console-card">
+              <h3>Mock Items</h3>
+              <button class="btn" id="list-items-btn">GET /api/mock/items</button>
+              <label class="field">
+                New Item Name
+                <input class="input" id="item-name" type="text" placeholder="Neon Capsule">
+              </label>
+              <button class="btn" id="create-item-btn">POST /api/mock/items</button>
+            </div>
+            <div class="console-card">
+              <h3>Register</h3>
+              <label class="field">
+                Last Name
+                <input class="input" id="reg-last" type="text" placeholder="Last Name">
+              </label>
+              <label class="field">
+                First Name
+                <input class="input" id="reg-first" type="text" placeholder="First Name">
+              </label>
+              <label class="field">
+                Middle Name (optional)
+                <input class="input" id="reg-middle" type="text" placeholder="Middle Name">
+              </label>
+              <label class="field">
+                Email
+                <input class="input" id="reg-email" type="email" placeholder="new@example.com">
+              </label>
+              <label class="field">
+                Password
+                <input class="input" id="reg-pass" type="password" placeholder="StrongPass123">
+              </label>
+              <label class="field">
+                Repeat Password
+                <input class="input" id="reg-pass-repeat" type="password" placeholder="StrongPass123">
+              </label>
+              <button class="btn" id="register-btn">Register</button>
+            </div>
+          </div>
+          <div class="output" id="output">Ready.</div>
+        </div>
+      </section>
+
+      <section class="footer">
+        <span><strong>JWT</strong> sessions stored in database</span>
+        <span><strong>bcrypt</strong> password hashes</span>
+        <span><strong>RBAC</strong> access rules matrix</span>
+      </section>
+    </main>
+    <script>
+      const output = document.getElementById("output");
+      const tokenField = document.getElementById("token-field");
+
+      const state = {
+        token: localStorage.getItem("access_token") || "",
+      };
+
+      const setOutput = (payload, isError = false) => {
+        const prefix = isError ? "Error: " : "";
+        if (payload === null || payload === undefined) {
+          output.textContent = prefix + "No content";
+          return;
+        }
+        if (typeof payload === "string") {
+          output.textContent = prefix + payload;
+          return;
+        }
+        output.textContent = prefix + JSON.stringify(payload, null, 2);
+      };
+
+      const setToken = (token) => {
+        state.token = token || "";
+        tokenField.value = state.token;
+        if (state.token) {
+          localStorage.setItem("access_token", state.token);
+        } else {
+          localStorage.removeItem("access_token");
+        }
+      };
+
+      const apiRequest = async (path, options = {}) => {
+        const headers = {
+          "Content-Type": "application/json",
+        };
+        if (state.token) {
+          headers.Authorization = `Bearer ${state.token}`;
+        }
+        const response = await fetch(path, {
+          ...options,
+          headers: {
+            ...headers,
+            ...(options.headers || {}),
+          },
+        });
+        const text = await response.text();
+        let payload = null;
+        if (text) {
+          try {
+            payload = JSON.parse(text);
+          } catch {
+            payload = text;
+          }
+        }
+        if (!response.ok) {
+          throw { status: response.status, payload };
+        }
+        return { status: response.status, payload };
+      };
+
+      const onLogin = async () => {
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        try {
+          const { payload } = await apiRequest("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ email, password }),
+          });
+          setToken(payload.access_token || "");
+          setOutput(payload);
+        } catch (err) {
+          setOutput(err.payload || err, true);
+        }
+      };
+
+      const onLogout = async () => {
+        try {
+          const result = await apiRequest("/api/auth/logout", { method: "POST" });
+          setToken("");
+          setOutput({ status: result.status, detail: "logged_out" });
+        } catch (err) {
+          setToken("");
+          setOutput(err.payload || err, true);
+        }
+      };
+
+      const onMe = async () => {
+        try {
+          const { payload } = await apiRequest("/api/auth/me");
+          setOutput(payload);
+        } catch (err) {
+          setOutput(err.payload || err, true);
+        }
+      };
+
+      const onListItems = async () => {
+        try {
+          const { payload } = await apiRequest("/api/mock/items");
+          setOutput(payload);
+        } catch (err) {
+          setOutput(err.payload || err, true);
+        }
+      };
+
+      const onCreateItem = async () => {
+        const name = document.getElementById("item-name").value.trim();
+        try {
+          const { payload } = await apiRequest("/api/mock/items", {
+            method: "POST",
+            body: JSON.stringify({ name }),
+          });
+          setOutput(payload);
+        } catch (err) {
+          setOutput(err.payload || err, true);
+        }
+      };
+
+      const onRegister = async () => {
+        const first_name = document.getElementById("reg-first").value.trim();
+        const last_name = document.getElementById("reg-last").value.trim();
+        const middle_name = document.getElementById("reg-middle").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const password = document.getElementById("reg-pass").value;
+        const password_repeat = document.getElementById("reg-pass-repeat").value;
+        try {
+          const { payload } = await apiRequest("/api/auth/register", {
+            method: "POST",
+              body: JSON.stringify({
+                first_name,
+                last_name,
+                middle_name,
+                email,
+                password,
+                password_repeat,
+              }),
+          });
+          setOutput(payload);
+        } catch (err) {
+          setOutput(err.payload || err, true);
+        }
+      };
+
+      document.getElementById("login-btn").addEventListener("click", onLogin);
+      document.getElementById("logout-btn").addEventListener("click", onLogout);
+      document.getElementById("me-btn").addEventListener("click", onMe);
+      document.getElementById("list-items-btn").addEventListener("click", onListItems);
+      document.getElementById("create-item-btn").addEventListener("click", onCreateItem);
+      document.getElementById("register-btn").addEventListener("click", onRegister);
+
+      setToken(state.token);
+    </script>
+  </body>
+</html>
